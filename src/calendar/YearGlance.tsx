@@ -81,7 +81,7 @@ export function YearGlance({ items, today, selectedMonday, onPickWeek }: Props) 
   };
 
   return (
-    <section className="container glance" aria-labelledby="glance-title">
+    <section className="container glance" id="glance" aria-labelledby="glance-title">
       <div className="section-row">
         <div className="section-head">
           <p className="hd-eyebrow">2026 at a glance</p>

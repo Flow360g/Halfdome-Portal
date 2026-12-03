@@ -21,7 +21,7 @@ export function Hero({ today, inYear, openItem, onJumpToday, onThisWeek }: Props
   const [countRef, count] = useCountUp<HTMLSpanElement>(offDays, 1300);
 
   return (
-    <section className="cal-hero" aria-labelledby="cal-title">
+    <section className="cal-hero" id="overview" aria-labelledby="cal-title">
       <div className="container cal-hero__inner">
         <div className="cal-hero__copy">
           <p className="hd-eyebrow cal-rise" style={{ '--d': 0 } as CSSProperties}>

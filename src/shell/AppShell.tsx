@@ -70,7 +70,12 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="shell__drawer" data-open={drawerOpen} ref={drawer} inert={!drawerOpen}>
         <button type="button" className="shell__scrim" aria-label="Close menu" tabIndex={-1} onClick={() => setDrawerOpen(false)} />
         <div className="shell__drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
-          <SideNav mode="drawer" collapsed={false} onClose={() => setDrawerOpen(false)} />
+          <SideNav
+            mode="drawer"
+            collapsed={false}
+            onClose={() => setDrawerOpen(false)}
+            onNavigate={() => setDrawerOpen(false)}
+          />
         </div>
       </div>
 

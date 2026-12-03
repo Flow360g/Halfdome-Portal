@@ -26,7 +26,7 @@ export function ComingUp({ items, today, openItem }: Props) {
   };
 
   return (
-    <section className="container upcoming" aria-labelledby="upcoming-title">
+    <section className="container upcoming" id="upcoming" aria-labelledby="upcoming-title">
       <div className="section-row">
         <div className="section-head">
           <p className="hd-eyebrow">Coming up</p>

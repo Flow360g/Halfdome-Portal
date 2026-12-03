@@ -1,4 +1,12 @@
+import type { CalendarTarget } from '../calendar/CalendarContext';
+import type { IconName } from '../content/agencyCalendar';
 import { NAV_ICONS } from './brand';
+
+/**
+ * The People hub is hidden for now, so the portal is just the agency calendar.
+ * Set this to true to bring back the hub's pages, its nav entry and the footer's help block.
+ */
+export const SHOW_PEOPLE_HUB = false;
 
 export interface NavItem {
   id: string;
@@ -13,7 +21,8 @@ export interface NavItem {
   matches?: (pathname: string) => boolean;
 }
 
-export const NAV_ITEMS: NavItem[] = [
+/** The portal's pages. With only the calendar showing, the nav lists the calendar's sections instead. */
+const PAGES: NavItem[] = [
   {
     id: 'people',
     label: 'People hub',
@@ -31,4 +40,22 @@ export const NAV_ITEMS: NavItem[] = [
     to: '/calendar',
     matches: (path) => path.startsWith('/calendar'),
   },
+];
+
+export const NAV_ITEMS = PAGES.filter((item) => SHOW_PEOPLE_HUB || item.id !== 'people');
+
+export interface SectionLink {
+  target: Exclude<CalendarTarget, 'today'>;
+  label: string;
+  description: string;
+  icon: IconName;
+}
+
+/** The calendar page's sections, in page order. The nav highlights whichever is on screen. */
+export const CALENDAR_SECTIONS: SectionLink[] = [
+  { target: 'overview', label: 'Overview', description: 'Today, next day off', icon: 'flag' },
+  { target: 'upcoming', label: 'Coming up', description: 'The next two weeks', icon: 'rocket' },
+  { target: 'glance', label: 'Year at a glance', description: 'Every week of 2026', icon: 'revenue' },
+  { target: 'calendar', label: 'Calendar', description: 'Month, year, agenda', icon: 'calendar' },
+  { target: 'guide', label: 'How our year works', description: 'The rhythms explained', icon: 'team' },
 ];

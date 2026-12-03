@@ -2,10 +2,12 @@ import { Link } from 'react-router-dom';
 import { Logo } from './brand/Logo';
 import { Tagline } from './brand/Tagline';
 
-export function SiteFooter() {
+/** `help` shows the "Ask People and Culture" block, which links into the People hub. */
+export function SiteFooter({ help = true }: { help?: boolean }) {
   return (
-    <footer className="site-footer">
+    <footer className={help ? 'site-footer' : 'site-footer site-footer--compact'}>
       <div className="container site-footer__inner">
+        {help && (
         <section className="site-footer__help" aria-labelledby="help-title">
           <h2 id="help-title" className="hd-h2">
             Can’t find what you need?
@@ -18,6 +20,7 @@ export function SiteFooter() {
             Ask People and Culture
           </Link>
         </section>
+        )}
 
         <div className="site-footer__base">
           <Logo height={22} />

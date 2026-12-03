@@ -13,7 +13,7 @@ export function RhythmGuide({ today, openItem }: { today: Day } & Pick<Actions, 
   const list = RHYTHMS.filter((r) => r.group === group);
 
   return (
-    <section className="container guide" aria-labelledby="guide-title">
+    <section className="container guide" id="guide" aria-labelledby="guide-title">
       <div className="section-row">
         <div className="section-head">
           <p className="hd-eyebrow">How our year works</p>

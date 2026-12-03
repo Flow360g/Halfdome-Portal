@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
-import { STREAMS, type StreamId } from '../content/agencyCalendar';
+import type { StreamId } from '../content/agencyCalendar';
+import { useCalendarControls, type CalendarTarget } from '../calendar/CalendarContext';
 import { ComingUp } from '../calendar/ComingUp';
 import { burstFrom } from '../calendar/confetti';
 import { localToday, mondayOf, parts, type Day } from '../calendar/dates';
@@ -11,9 +11,8 @@ import { FilterBar } from '../calendar/FilterBar';
 import { Hero } from '../calendar/Hero';
 import { ITEMS, ITEM_BY_ID, STREAM_ORDER, YEAR_END, YEAR_START, matches } from '../calendar/model';
 import { RhythmGuide } from '../calendar/RhythmGuide';
-import type { Selection, View } from '../calendar/types';
+import type { Selection } from '../calendar/types';
 import { YearGlance } from '../calendar/YearGlance';
-import { usePersistentState } from '../shell/usePersistentState';
 
 const isTyping = (el: EventTarget | null) =>
   el instanceof HTMLElement && !!el.closest('input, textarea, select, [contenteditable="true"]');
@@ -24,17 +23,15 @@ export function CalendarPage() {
   const today = Math.min(Math.max(realToday, YEAR_START), YEAR_END);
   const inYear = realToday === today;
 
-  const [streamList, setStreamList] = usePersistentState<StreamId[]>('hd-calendar.streams', STREAM_ORDER);
-  const streams = useMemo(() => new Set(streamList.filter((s) => STREAM_ORDER.includes(s))), [streamList]);
+  // Filters and view are shared with the side nav.
+  const { streams, setStreamList, showAll, view, setView, request, clearRequest } = useCalendarControls();
   const [query, setQuery] = useState('');
-  const [view, setView] = usePersistentState<View>('hd-calendar.view', 'month');
   const [month, setMonth] = useState(parts(today).m);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [focusMonday, setFocusMonday] = useState<Day | null>(null);
   const [showPast, setShowPast] = useState(false);
   const [stack, setStack] = useState<Selection[]>([]);
   const opener = useRef<Element | null>(null);
-  const location = useLocation();
 
   const items = useMemo(() => ITEMS.filter((i) => matches(i, { streams, query })), [streams, query]);
   const counts = useMemo(() => {
@@ -98,11 +95,21 @@ export function CalendarPage() {
     [goMonth, month, scrollToCalendar],
   );
 
-  // Arriving from the nav's "Today" card.
   useEffect(() => {
-    if ((location.state as { jump?: string } | null)?.jump === 'today') jumpToday();
+    document.title = 'Agency calendar | Half Dome';
+  }, []);
+
+  // Requests from the side nav: jump to today, or to a section of the page.
+  useEffect(() => {
+    if (!request) return;
+    const target: CalendarTarget = request.target;
+    clearRequest();
+    setStack([]);
+    if (target === 'today') jumpToday();
+    else if (target === 'overview') window.scrollTo({ top: 0, behavior: 'smooth' });
+    else document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.key]);
+  }, [request?.seq]);
 
   // Keyboard: arrows page months, T for today, M / Y / A switch views.
   useEffect(() => {
@@ -156,7 +163,7 @@ export function CalendarPage() {
         today={today}
         onToggle={toggle}
         onOnly={(s) => setStreamList([s])}
-        onAll={() => setStreamList(STREAMS.map((s) => s.id))}
+        onAll={showAll}
         onQuery={setQuery}
         openItem={openItem}
       />

@@ -1017,7 +1017,13 @@ div.cal-rise {
 
 .explorer {
   padding-top: var(--space-16);
-  scroll-margin-top: 84px;
+}
+/* Sections the side nav jumps to land just under the sticky filter bar. */
+.upcoming,
+.glance,
+.explorer,
+.guide {
+  scroll-margin-top: -24px;
 }
 .explorer__head {
   display: flex;
@@ -2286,8 +2292,11 @@ div.cal-rise {
 }
 
 @media (width <= 960px) {
-  .explorer {
-    scroll-margin-top: 150px;
+  .upcoming,
+  .glance,
+  .explorer,
+  .guide {
+    scroll-margin-top: 24px;
   }
 }
 

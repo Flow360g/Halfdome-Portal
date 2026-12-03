@@ -4,7 +4,7 @@ The internal Half Dome portal: a shared shell with a collapsible side nav, and t
 
 | Page | Route | What it is |
 | --- | --- | --- |
-| People hub | `/`, `/topics/...` | Policies, pay, leave, learning and how we work |
+| People hub | `/`, `/topics/...` | Policies, pay, leave, learning and how we work. **Hidden for now** (see below) |
 | Agency calendar | `/calendar` | Every 2026 date and rhythm from the People and Culture agency calendar |
 
 ## Run it
@@ -34,8 +34,10 @@ To set it up once:
 ## The portal shell
 
 - `src/shell/AppShell.tsx` lays out the side nav, with a top bar and slide-out drawer below 960px. Press `[` to collapse the nav.
-- `src/shell/SideNav.tsx` renders the logo, the pages and the Today card. The wordmark is three slices (`src/assets/shell/logo-*`), so collapsing folds it into the dome.
-- `src/shell/navItems.ts` lists the pages. Add a new page there and as a route in `src/App.tsx`.
+- `src/shell/SideNav.tsx` renders the logo, the calendar's sections (highlighted as you scroll), the "Show only" filter shortcuts and the Today card. The wordmark is three slices (`src/assets/shell/logo-*`), so collapsing folds it into the dome.
+- `src/shell/navItems.ts` lists the pages and the calendar sections. Add a new page there and as a route in `src/App.tsx`.
+- **The People hub is hidden for now.** `SHOW_PEOPLE_HUB` in `src/shell/navItems.ts` is `false`, so every address goes to the calendar, the nav shows only the calendar and the footer drops the hub's help block. Set it to `true` to bring the hub back; its code and content are untouched.
+- `src/calendar/CalendarContext.tsx` holds the calendar's filters and view, so the side nav and the page stay in step.
 - `src/styles/shell.css` holds the shell styles. `--shell-bar` is the phone top bar's height; page-level sticky bars sit below it.
 
 To build a preview that opens on a particular page:

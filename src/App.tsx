@@ -1,12 +1,14 @@
 import { useEffect } from 'react';
-import { Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { AskHubProvider } from './components/AskHub';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
+import { CalendarProvider } from './calendar/CalendarContext';
 import { CalendarPage } from './pages/CalendarPage';
 import { Dashboard } from './pages/Dashboard';
 import { TopicPage } from './pages/TopicPage';
 import { AppShell } from './shell/AppShell';
+import { SHOW_PEOPLE_HUB } from './shell/navItems';
 
 /** Scrolls to a #section when the URL names one, otherwise to the top on each new page. */
 function ScrollManager() {
@@ -36,19 +38,26 @@ function HubLayout() {
 export function App() {
   return (
     <AskHubProvider>
-      <ScrollManager />
-      <AppShell>
-        <Routes>
-          <Route path="/calendar" element={<CalendarPage />} />
-          <Route element={<HubLayout />}>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/topics/:topicSlug" element={<TopicPage />} />
-            <Route path="/topics/:topicSlug/:pageSlug" element={<TopicPage />} />
-            <Route path="*" element={<TopicPage />} />
-          </Route>
-        </Routes>
-        <SiteFooter />
-      </AppShell>
+      <CalendarProvider>
+        <ScrollManager />
+        <AppShell>
+          <Routes>
+            <Route path="/calendar" element={<CalendarPage />} />
+            {SHOW_PEOPLE_HUB ? (
+              <Route element={<HubLayout />}>
+                <Route path="/" element={<Dashboard />} />
+                <Route path="/topics/:topicSlug" element={<TopicPage />} />
+                <Route path="/topics/:topicSlug/:pageSlug" element={<TopicPage />} />
+                <Route path="*" element={<TopicPage />} />
+              </Route>
+            ) : (
+              // While the hub is hidden, every other address lands on the calendar.
+              <Route path="*" element={<Navigate to="/calendar" replace />} />
+            )}
+          </Routes>
+          <SiteFooter help={SHOW_PEOPLE_HUB} />
+        </AppShell>
+      </CalendarProvider>
     </AskHubProvider>
   );
 }
