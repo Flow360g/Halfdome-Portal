@@ -7,7 +7,9 @@ import { usePersistentState } from './usePersistentState';
 
 /** The portal frame: a collapsible side nav on wide screens, a top bar and drawer on small ones. */
 export function AppShell({ children }: { children: ReactNode }) {
-  const [collapsed, setCollapsed] = usePersistentState('hd-portal.nav-collapsed', false);
+  // Collapsed by default to keep the page calm. A new key so earlier visitors' saved
+  // "expanded" doesn't override it; anyone who expands it keeps that choice.
+  const [collapsed, setCollapsed] = usePersistentState('hd-portal.nav-collapsed.v2', true);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
   const menuButton = useRef<HTMLButtonElement>(null);
