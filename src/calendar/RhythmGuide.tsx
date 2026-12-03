@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import { RHYTHMS, SERIES, type Rhythm } from '../content/agencyCalendar';
 import { fmtMedium, relative, type Day } from './dates';
+import { STREAM_TONE } from './assets';
 import { BrandIcon } from './Icon';
 import { bySeries } from './model';
 import type { Actions } from './types';
@@ -50,7 +51,7 @@ export function RhythmGuide({ today, openItem }: { today: Day } & Pick<Actions, 
           return (
             <li key={r.title} className="rhythm" style={{ '--i': i } as CSSProperties}>
               <div className="rhythm__head">
-                <BrandIcon name={series?.icon ?? 'calendar'} size={48} />
+                <BrandIcon name={series?.icon ?? 'calendar'} tone={series ? STREAM_TONE[series.stream] : 'purple'} size={48} />
                 <div className="rhythm__titles">
                   <h3 className="rhythm__title">{r.title}</h3>
                   {cadence && <p className="rhythm__cadence">{cadence}</p>}

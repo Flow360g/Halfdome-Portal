@@ -241,7 +241,7 @@ function Stats({ today }: { today: Day }) {
   const [xRef, xValue] = useCountUp<HTMLSpanElement>(xmas);
   return (
     <div className="stats">
-      <div className="stat">
+      <div className="stat stat--gold">
         <p className="stat__label">This week</p>
         <p className="stat__value">
           <span className="stat__prefix">Week </span>
@@ -249,7 +249,7 @@ function Stats({ today }: { today: Day }) {
         </p>
         <p className="stat__sub">of the 53 ISO weeks in 2026</p>
       </div>
-      <div className="stat">
+      <div className="stat stat--lavender">
         <p className="stat__label">Trimester {tri.n}</p>
         <p className="stat__value">
           <span ref={triRef}>{triValue}</span>

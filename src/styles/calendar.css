@@ -2510,3 +2510,139 @@ div.cal-rise {
     transition: none;
   }
 }
+
+
+/* ---------- Colour mix ----------
+ * Red is kept for days off, Christmas and links. Lavender (Camas) and gold (White Fir)
+ * carry the rest as fills, with Black Oak text on them, since only Sequoia is legible as
+ * text on white. Section labels alternate lavender and gold.
+ */
+.cal .hd-eyebrow {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--camas);
+  color: var(--black-oak);
+  font-size: 12px;
+}
+.cal .upcoming .hd-eyebrow,
+.cal .guide .hd-eyebrow {
+  background: var(--white-fir);
+}
+.cal-today__actions .hd-btn-primary {
+  background: var(--camas);
+  color: var(--black-oak);
+}
+
+.dayoff__eyebrow {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--white-fir);
+  color: var(--black-oak);
+}
+.dayoff__num {
+  color: var(--ink);
+}
+
+.stat--gold,
+.stat--lavender {
+  color: var(--black-oak);
+}
+.stat--gold {
+  background: var(--white-fir);
+}
+.stat--lavender {
+  background: var(--camas);
+}
+.stat--gold .stat__label,
+.stat--gold .stat__sub,
+.stat--lavender .stat__label,
+.stat--lavender .stat__sub {
+  color: rgba(15, 15, 15, 0.72);
+}
+
+.ribbon__tri[data-current='true'] {
+  border-bottom: 3px solid var(--camas);
+}
+.wbar[data-current] .wbar__stack {
+  outline-color: var(--ink);
+}
+
+.mday[data-today] .mday__num {
+  background: var(--camas);
+  color: var(--black-oak);
+}
+.mday[data-today] .mday__num::after {
+  border-color: var(--camas);
+}
+.mini__day[data-today] {
+  background: var(--camas);
+}
+.mini__day[data-today] .mini__n {
+  color: var(--black-oak);
+}
+
+.upcard__dow,
+.aday__dow {
+  color: var(--ink-muted);
+}
+.upcard[data-today] .upcard__when {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--camas);
+  color: var(--black-oak);
+}
+.aday[data-today] .aday__date {
+  padding-bottom: 6px;
+  border-radius: var(--radius-md);
+  background: var(--camas);
+  color: var(--black-oak);
+}
+.aday[data-today] .aday__n,
+.aday[data-today] .aday__dow,
+.aday[data-today] .aday__mon {
+  color: var(--black-oak);
+}
+.tag--now {
+  border-color: var(--camas);
+  background: var(--camas);
+  color: var(--black-oak);
+}
+
+.detail__eyebrow {
+  color: var(--ink-muted);
+}
+.series__next {
+  background: var(--camas);
+  color: var(--black-oak);
+}
+
+.rhythm__cadence {
+  color: var(--ink-muted);
+}
+.rhythm__next svg {
+  stroke: var(--ink);
+}
+
+.tbc__card {
+  background: var(--camas);
+  color: var(--black-oak);
+}
+.tbc__card .hd-h3,
+.tbc__label {
+  color: var(--black-oak);
+}
+.tbc__card .section-sub {
+  color: rgba(15, 15, 15, 0.72);
+}
+.cal .tbc .hd-eyebrow {
+  background: var(--white);
+}
+.tbc__list li {
+  border-color: transparent;
+  background: var(--white);
+  color: var(--black-oak);
+}

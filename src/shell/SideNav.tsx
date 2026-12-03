@@ -139,7 +139,7 @@ function SectionList({ collapsed, onNavigate }: { collapsed: boolean; onNavigate
   return (
     <ul className="sidenav__list sidenav__list--sections" ref={list}>
       {CALENDAR_SECTIONS.map((section, i) => {
-        const icon = iconSrc(section.icon);
+        const icon = iconSrc(section.icon, 'purple');
         const current = section.target === active;
         return (
           <li key={section.target} style={{ '--i': i } as CSSProperties}>

@@ -1,5 +1,6 @@
 import { useRef, type CSSProperties } from 'react';
 import { MONTHS_SHORT, WEEKDAYS_SHORT, parts, relative, weekday, fmtRange, type Day } from './dates';
+import { STREAM_TONE } from './assets';
 import { BrandIcon } from './Icon';
 import { STREAM_BY_ID, type Item } from './model';
 import { StreamDot } from './StreamDot';
@@ -72,7 +73,7 @@ export function ComingUp({ items, today, openItem }: Props) {
                       <span className="upcard__day">{d}</span>
                       <span className="upcard__mon">{MONTHS_SHORT[m - 1]}</span>
                     </span>
-                    <BrandIcon name={item.icon} size={48} className="upcard__icon" />
+                    <BrandIcon name={item.icon} tone={STREAM_TONE[item.stream]} size={48} className="upcard__icon" />
                   </span>
                   <span className="upcard__when">{when}</span>
                   <span className="upcard__title">{item.title}</span>

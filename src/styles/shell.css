@@ -781,3 +781,12 @@
     display: none;
   }
 }
+
+/* Colour mix: the nav's Today card uses lavender rather than red. */
+.navtoday__eyebrow,
+.navtoday__mini-label {
+  color: var(--ink-muted);
+}
+.navtoday__bar span {
+  background: var(--camas);
+}

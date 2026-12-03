@@ -3,6 +3,7 @@ import { STREAM_BY_ID, bySeries, closureOn, covers, ITEM_BY_ID, type Item } from
 import { artSrc } from './assets';
 import { MONTHS, fmtLong, fmtMedium, isoWeek, parts, plural, relative, trimester, type Day } from './dates';
 import { downloadIcs } from './ics';
+import { STREAM_TONE } from './assets';
 import { BrandIcon } from './Icon';
 import { StreamDot } from './StreamDot';
 import type { Selection } from './types';
@@ -292,7 +293,7 @@ function DayDetail({ day, today, items, onPush }: { day: Day; today: Day; items:
           {list.map((item) => (
             <li key={item.id}>
               <button type="button" className="daycard" data-stream={item.stream} onClick={() => onPush({ kind: 'item', id: item.id })}>
-                <BrandIcon name={item.icon} size={48} />
+                <BrandIcon name={item.icon} tone={STREAM_TONE[item.stream]} size={48} />
                 <span className="daycard__text">
                   <span className="daycard__title">{item.title}</span>
                   <span className="daycard__meta">
